@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello, I’m Snigdha Chaturvedi</title>
+<meta name="claude:search" content="A calm pixel-art evening walk that doubles as Snigdha Chaturvedi's personal website and portfolio. Choose a companion, wander through Lucknow, Goa and Bangalore, find nine relics about work and interests with a map and an optional guide, and answer a few trivia questions if you like. A plain profile page is one click away.">
+<meta name="description" content="I'm Snigdha Chaturvedi, a product manager on Microsoft Teams. Take an evening walk through Lucknow, Goa and Bangalore to find out what I work on and what I love.">
+<meta property="og:title" content="Hello, I’m Snigdha">
+<meta property="og:description" content="Take an evening walk through Lucknow, Goa and Bangalore, and find out what I work on and what I love.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://snigdhachaturvedi.github.io/">
+<meta property="og:image" content="https://snigdhachaturvedi.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#221d2b">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+// Show the game shell straight away; if anything fails, fall back to the plain profile.
+document.documentElement.classList.add('js');
+self.plain = () => self.started || document.documentElement.classList.remove('js');
+addEventListener('error', self.plain);
+</script>
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="Game world. Use the arrow keys to walk and Space to talk. Everything about me is also on the plain profile page."></canvas>
+
+<main id="title" class="screen">
+  <h1>Hello, I’m Snigdha</h1>
+  <p>Come for an evening walk through Lucknow, Goa and Bangalore, some of the places I love most. I’ve left bits of my work and my life lying around for you to find.</p>
+  <div class="row">
+    <button id="continue" type="button" hidden>Continue where you left off</button>
+    <button id="begin" type="button">Show me what to expect</button>
+    <a class="btn quiet" href="#profile">Skip to my profile</a>
+  </div>
+</main>
+
+<section id="about" class="screen" aria-labelledby="about-h">
+  <h2 id="about-h">What to expect</h2>
+  <p>I’ve left nine relics around three cities. Each comes with a short story about my work, or about what I get up to outside it.</p>
+  <div id="places"></div>
+  <ul>
+    <li><strong>About five minutes.</strong> Six relics are enough to reach the end. Leave whenever you like and carry on later in the same browser.</li>
+    <li><strong>Nothing to win or lose.</strong> No timers, no scores, and the trivia is optional.</li>
+    <li><strong>You won’t get lost.</strong> I can light the way for you, and the map is always open.</li>
+  </ul>
+  <div class="row">
+    <button id="to-heroes" type="button">Choose your company</button>
+    <button id="about-back" class="quiet" type="button">Back</button>
+  </div>
+</section>
+
+<section id="choose" class="screen" aria-labelledby="choose-h">
+  <h2 id="choose-h">Choose your company</h2>
+  <p>They all get everywhere in the end, so choose the one you like.</p>
+  <div id="cast"></div>
+  <button id="back" class="quiet" type="button">Back</button>
+</section>
+
+<div id="hud">
+  <div id="where"><strong id="city"></strong><span id="goal" role="status"></span><button id="guide" type="button" aria-pressed="false"><span>Guide me</span></button></div>
+  <nav aria-label="Game">
+    <button id="go" type="button"><span>Map</span></button>
+    <button id="bag" type="button"><span>Relics</span> <b id="count"></b></button>
+    <button id="snd" type="button" aria-pressed="false"><span>Sound off</span></button>
+    <a class="btn" href="#profile">Profile</a>
+  </nav>
+</div>
+<div id="banner" role="status"></div>
+<p id="tip" hidden><span class="keys">Walk with the arrow keys or WASD, and press Space to talk.</span><span class="touch">Drag anywhere to walk. A button appears when someone wants to talk.</span></p>
+<button id="act" type="button" hidden><span></span></button>
+<div id="stick" hidden><i></i></div>
+<div id="fade"></div>
+<dialog id="box" aria-label="Conversation"></dialog>
+<dialog id="sheet" aria-label="Details"></dialog>
+
+<!-- ===== Plain profile. Edit freely: it is ordinary HTML. ===== -->
+<article id="profile">
+  <header class="hero-band">
+    <div>
+      <h1>Snigdha Chaturvedi</h1>
+      <p>I’m a senior product manager at Microsoft in Bangalore, building the generative AI platform behind administration in Microsoft Teams. The rest of the time I’m in the nearest body of water, practising the sarod, or reading about an empire I only meant to look up.</p>
+      <div class="row"><a class="btn" data-linkedin href="https://www.linkedin.com/in/snigdha-c-4296b6a7/" target="_blank" rel="noopener">Find me on LinkedIn</a><button id="play-again" class="quiet" type="button">Take the walk instead</button></div>
+    </div>
+    <div class="plates" data-plates></div>
+  </header>
+  <section class="work">
+    <h2>At work</h2>
+    <div class="now"><div class="logo"><img src="assets/logos/microsoft.svg" alt="" width="512" height="110"></div><div>
+      <h3>Microsoft Teams</h3><p class="when">Senior product manager at Microsoft, Bangalore</p>
+      <p>I build the generative AI platform behind administration in Microsoft Teams. It turns what an admin wants into specialised work, done safely.</p>
+      <p>I spend my time on the parts that make AI dependable: grounding it in the right context, evals that tell us if it’s really getting better, and guardrails that keep people in control.</p>
+      <p>Before this I worked on meeting rooms in Teams, so that meetings run well for everyone in them.</p>
+    </div></div>
+    <h3 class="before">Before that</h3>
+    <ul>
+      <li><div class="logo"><img src="assets/logos/walmart.svg" alt="" width="240" height="62" loading="lazy"></div><p><strong>Walmart, Bangalore</strong> I was a software engineer, building shared platforms that other engineering teams used to grow their own services.</p></li>
+      <li><div class="logo"><img src="assets/logos/nvidia.svg" alt="" width="512" height="98" loading="lazy"></div><p><strong>NVIDIA, Pune</strong> I interned in software engineering, and made it quicker to check that video played the way it should.</p></li>
+      <li><div class="logo" aria-hidden="true">ISB</div><p><strong>Indian School of Business, Hyderabad</strong> I did the Post Graduate Program in Management, chose marketing, and made the Dean’s List.</p></li>
+      <li><div class="logo"><img src="assets/logos/bits-pilani.webp" alt="" width="290" height="96" loading="lazy"></div><p><strong>BITS Pilani, Goa</strong> I studied computer science (B.E. Hons.) and chemistry (M.Sc. Hons.) together.</p></li>
+    </ul>
+  </section>
+  <section class="loves">
+    <h2>The rest of the time</h2>
+    <ul>
+      <li data-relic="pearl"><h3>If there’s water, I’m already in it.</h3><p>Swimming is the easy part. Getting me out again is more of a negotiation.</p></li>
+      <li data-relic="rabbit"><h3>Quick question. It won’t be quick.</h3><p>Trivia is my weakness, history above all. I go in to check one date and come out with opinions about an entire empire.</p></li>
+      <li data-relic="sarod"><h3>I’ve taken up the sarod. Bear with me.</h3><p>Some of the notes are now on purpose. The rest of the time I’m in the audience, for Bollywood, pop, ghazals and classical.</p></li>
+      <li data-relic="atlas"><h3>I’ve made a list. And a backup list.</h3><p>I plan my trips around meals and let the sights fit in between. The list of places still to see only ever gets longer.</p></li>
+      <li data-relic="plate"><h3>Let me do the ordering.</h3><p>Kebabs and chaat in Lucknow, prawns with cheese garlic naan in Goa, a dosa or something Japanese in Bangalore. And whatever it is that we can’t identify.</p></li>
+      <li data-relic="library"><h3>No, I haven’t read them all.</h3><p>They’re mostly fiction, all bought with excellent intentions. I used to call it a pile. Now I call it a library.</p></li>
+      <li data-relic="iced"><h3>You look like you need an iced coffee.</h3><p>So do I, as it happens. Shall we?</p></li>
+    </ul>
+  </section>
+  <footer id="say-hello">
+    <h2>Say hello</h2>
+    <p>Tell me what you’re building, or the last thing you looked up for no good reason. <a data-linkedin href="https://www.linkedin.com/in/snigdha-c-4296b6a7/" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
+  </footer>
+</article>
+<script type="module" src="js/game.js" onerror="plain()"></script>
+</body>
+</html>
